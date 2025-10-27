@@ -3,34 +3,40 @@
 {% block title %}Production Tracking List{% endblock %}
 
 {% block content %}
-    <h1>Production Tracking List</h1>
-    <table border="1">
-        <thead>
-            <tr>
-                <th>Sheet Number</th>
-                <th>Date</th>
-                <th>Lot Number</th>
-                <th>Preparation Number</th>
-                <th>Ingredients</th>
-                <th>Preparation</th>
-                <th>Production Visa</th>
-                <th>Quality Visa</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for production in productions %}
-            <tr>
-                <td>{{ production.sheet_number }}</td>
-                <td>{{ production.date }}</td>
-                <td>{{ production.lot_number }}</td>
-                <td>{{ production.preparation_number }}</td>
-                <td>{{ production.ingredients }}</td>
-                <td>{{ production.preparation }}</td>
-                <td>{{ production.production_visa }}</td>
-                <td>{{ production.quality_visa }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-    <a href="/production">Add New Production Sheet</a>
+    <h1 class="mb-4">Production Tracking List</h1>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Sheet Number</th>
+                    <th>Date</th>
+                    <th>Lot Number</th>
+                    <th>Preparation Number</th>
+                    <th>Ingredients</th>
+                    <th>Preparation</th>
+                    <th>Production Visa</th>
+                    <th>Quality Visa</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for production in productions %}
+                <tr>
+                    <td>{{ production.sheet_number }}</td>
+                    <td>{{ production.date.strftime('%Y-%m-%d') }}</td>
+                    <td>{{ production.lot_number }}</td>
+                    <td>{{ production.preparation_number }}</td>
+                    <td>{{ production.ingredients }}</td>
+                    <td>{{ production.preparation }}</td>
+                    <td>{{ production.production_visa }}</td>
+                    <td>{{ production.quality_visa }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" class="text-center">No production sheets found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <a href="{{ url_for('production') }}" class="btn btn-primary mt-3">Add New Production Sheet</a>
 {% endblock %}

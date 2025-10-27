@@ -3,24 +3,46 @@
 {% block title %}Production Tracking{% endblock %}
 
 {% block content %}
-    <h1>Production Tracking</h1>
-    <form action="/production" method="post">
-        <label for="sheet_number">Sheet Number:</label><br>
-        <input type="text" id="sheet_number" name="sheet_number"><br>
-        <label for="date">Date:</label><br>
-        <input type="text" id="date" name="date"><br>
-        <label for="lot_number">Lot Number:</label><br>
-        <input type="text" id="lot_number" name="lot_number"><br>
-        <label for="preparation_number">Preparation Number:</label><br>
-        <input type="text" id="preparation_number" name="preparation_number"><br>
-        <label for="ingredients">Ingredients:</label><br>
-        <textarea id="ingredients" name="ingredients" rows="4" cols="50"></textarea><br>
-        <label for="preparation">Preparation:</label><br>
-        <textarea id="preparation" name="preparation" rows="4" cols="50"></textarea><br>
-        <label for="production_visa">Production Visa:</label><br>
-        <input type="text" id="production_visa" name="production_visa"><br>
-        <label for="quality_visa">Quality Visa:</label><br>
-        <input type="text" id="quality_visa" name="quality_visa"><br><br>
-        <input type="submit" value="Submit">
+    <h1 class="mb-4">Production Tracking</h1>
+    <form action="/production" method="post" class="needs-validation" novalidate>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="sheet_number" class="form-label">Sheet Number</label>
+                <input type="text" class="form-control" id="sheet_number" name="sheet_number" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="date" class="form-label">Date</label>
+                <input type="date" class="form-control" id="date" name="date" required>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="lot_number" class="form-label">Lot Number</label>
+                <input type="text" class="form-control" id="lot_number" name="lot_number" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="preparation_number" class="form-label">Preparation Number</label>
+                <input type="text" class="form-control" id="preparation_number" name="preparation_number" required>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="ingredients" class="form-label">Ingredients</label>
+            <textarea class="form-control" id="ingredients" name="ingredients" rows="5" required></textarea>
+        </div>
+        <div class="mb-3">
+            <label for="preparation" class="form-label">Preparation</label>
+            <textarea class="form-control" id="preparation" name="preparation" rows="5" required></textarea>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="production_visa" class="form-label">Production Visa</label>
+                <input type="text" class="form-control" id="production_visa" name="production_visa" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="quality_visa" class="form-label">Quality Visa</label>
+                <input type="text" class="form-control" id="quality_visa" name="quality_visa" required>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
     </form>
 {% endblock %}

@@ -3,44 +3,50 @@
 {% block title %}Raw Material Reception List{% endblock %}
 
 {% block content %}
-    <h1>Raw Material Reception List</h1>
-    <table border="1">
-        <thead>
-            <tr>
-                <th>Date</th>
-                <th>Product</th>
-                <th>Quantity</th>
-                <th>Supplier</th>
-                <th>Lot Number</th>
-                <th>Internal Lot Number</th>
-                <th>DLC</th>
-                <th>Transport Mode</th>
-                <th>Packaging Material</th>
-                <th>General Aspect</th>
-                <th>Foreign Bodies</th>
-                <th>Quality Controller Visa</th>
-                <th>Corrective Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for reception in receptions %}
-            <tr>
-                <td>{{ reception.reception_date }}</td>
-                <td>{{ reception.product }}</td>
-                <td>{{ reception.quantity }}</td>
-                <td>{{ reception.supplier }}</td>
-                <td>{{ reception.lot_number }}</td>
-                <td>{{ reception.internal_lot_number }}</td>
-                <td>{{ reception.dlc }}</td>
-                <td>{{ reception.transport_mode }}</td>
-                <td>{{ reception.packaging_material }}</td>
-                <td>{{ reception.general_aspect }}</td>
-                <td>{{ reception.foreign_bodies }}</td>
-                <td>{{ reception.quality_controller_visa }}</td>
-                <td>{{ reception.corrective_action }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-    <a href="/reception">Add New Reception</a>
+    <h1 class="mb-4">Raw Material Reception List</h1>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Date</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Supplier</th>
+                    <th>Lot Number</th>
+                    <th>Internal Lot Number</th>
+                    <th>DLC</th>
+                    <th>Transport Mode</th>
+                    <th>Packaging Material</th>
+                    <th>General Aspect</th>
+                    <th>Foreign Bodies</th>
+                    <th>Quality Controller Visa</th>
+                    <th>Corrective Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reception in receptions %}
+                <tr>
+                    <td>{{ reception.reception_date.strftime('%Y-%m-%d') }}</td>
+                    <td>{{ reception.product }}</td>
+                    <td>{{ reception.quantity }}</td>
+                    <td>{{ reception.supplier }}</td>
+                    <td>{{ reception.lot_number }}</td>
+                    <td>{{ reception.internal_lot_number }}</td>
+                    <td>{{ reception.dlc.strftime('%Y-%m-%d') }}</td>
+                    <td>{{ reception.transport_mode }}</td>
+                    <td>{{ reception.packaging_material }}</td>
+                    <td>{{ reception.general_aspect }}</td>
+                    <td>{{ reception.foreign_bodies }}</td>
+                    <td>{{ reception.quality_controller_visa }}</td>
+                    <td>{{ reception.corrective_action }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="13" class="text-center">No receptions found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <a href="{{ url_for('reception') }}" class="btn btn-primary mt-3">Add New Reception</a>
 {% endblock %}
