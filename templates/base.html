@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('reception') }}">Raw Material Reception</a> |
+        <a href="{{ url_for('production') }}">Production Tracking</a> |
+        <a href="{{ url_for('reception_list') }}">Reception List</a> |
+        <a href="{{ url_for('production_list') }}">Production List</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

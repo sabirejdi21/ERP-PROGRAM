@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Production Tracking{% endblock %}
+
+{% block content %}
+    <h1>Production Tracking</h1>
+    <form action="/production" method="post">
+        <label for="sheet_number">Sheet Number:</label><br>
+        <input type="text" id="sheet_number" name="sheet_number"><br>
+        <label for="date">Date:</label><br>
+        <input type="text" id="date" name="date"><br>
+        <label for="lot_number">Lot Number:</label><br>
+        <input type="text" id="lot_number" name="lot_number"><br>
+        <label for="preparation_number">Preparation Number:</label><br>
+        <input type="text" id="preparation_number" name="preparation_number"><br>
+        <label for="ingredients">Ingredients:</label><br>
+        <textarea id="ingredients" name="ingredients" rows="4" cols="50"></textarea><br>
+        <label for="preparation">Preparation:</label><br>
+        <textarea id="preparation" name="preparation" rows="4" cols="50"></textarea><br>
+        <label for="production_visa">Production Visa:</label><br>
+        <input type="text" id="production_visa" name="production_visa"><br>
+        <label for="quality_visa">Quality Visa:</label><br>
+        <input type="text" id="quality_visa" name="quality_visa"><br><br>
+        <input type="submit" value="Submit">
+    </form>
+{% endblock %}

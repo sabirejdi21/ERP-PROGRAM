@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Production Tracking List{% endblock %}
+
+{% block content %}
+    <h1>Production Tracking List</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Sheet Number</th>
+                <th>Date</th>
+                <th>Lot Number</th>
+                <th>Preparation Number</th>
+                <th>Ingredients</th>
+                <th>Preparation</th>
+                <th>Production Visa</th>
+                <th>Quality Visa</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for production in productions %}
+            <tr>
+                <td>{{ production.sheet_number }}</td>
+                <td>{{ production.date }}</td>
+                <td>{{ production.lot_number }}</td>
+                <td>{{ production.preparation_number }}</td>
+                <td>{{ production.ingredients }}</td>
+                <td>{{ production.preparation }}</td>
+                <td>{{ production.production_visa }}</td>
+                <td>{{ production.quality_visa }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="/production">Add New Production Sheet</a>
+{% endblock %}

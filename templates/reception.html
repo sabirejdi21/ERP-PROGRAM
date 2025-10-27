@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Raw Material Reception{% endblock %}
+
+{% block content %}
+    <h1>Raw Material Reception</h1>
+    <form action="/reception" method="post">
+        <label for="reception_date">Reception Date:</label><br>
+        <input type="text" id="reception_date" name="reception_date"><br>
+        <label for="product">Product:</label><br>
+        <input type="text" id="product" name="product"><br>
+        <label for="quantity">Quantity:</label><br>
+        <input type="text" id="quantity" name="quantity"><br>
+        <label for="supplier">Supplier:</label><br>
+        <input type="text" id="supplier" name="supplier"><br>
+        <label for="lot_number">Lot Number:</label><br>
+        <input type="text" id="lot_number" name="lot_number"><br>
+        <label for="internal_lot_number">Internal Lot Number:</label><br>
+        <input type="text" id="internal_lot_number" name="internal_lot_number"><br>
+        <label for="dlc">DLC:</label><br>
+        <input type="text" id="dlc" name="dlc"><br>
+        <label for="transport_mode">Transport Mode:</label><br>
+        <input type="text" id="transport_mode" name="transport_mode"><br>
+        <label for="packaging_material">Packaging Material:</label><br>
+        <input type="text" id="packaging_material" name="packaging_material"><br>
+        <label for="general_aspect">General Aspect:</label><br>
+        <input type="text" id="general_aspect" name="general_aspect"><br>
+        <label for="foreign_bodies">Foreign Bodies:</label><br>
+        <input type="text" id="foreign_bodies" name="foreign_bodies"><br>
+        <label for="quality_controller_visa">Quality Controller Visa:</label><br>
+        <input type="text" id="quality_controller_visa" name="quality_controller_visa"><br>
+        <label for="corrective_action">Corrective Action:</label><br>
+        <input type="text" id="corrective_action" name="corrective_action"><br><br>
+        <input type="submit" value="Submit">
+    </form>
+{% endblock %}
